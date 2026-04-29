@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { MapPin, Phone, Users, Wifi, Coffee, Droplets, Zap, Utensils, Shirt, Wind, ShieldCheck, Tv, ChevronDown, ChevronUp, X, ArrowRight } from "lucide-react";
+import { SiWhatsapp } from "react-icons/si";
 import hsrRoomImg from "@assets/pg_image_sample_1777444770039.jpg";
 
 interface SharingOption {
@@ -399,6 +400,19 @@ export default function Home() {
           ))}
         </div>
       </main>
+
+      {/* Floating WhatsApp Button */}
+      <a
+        data-testid="whatsapp-float"
+        href="https://wa.me/919876543210"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs tracking-widest uppercase font-medium pl-4 pr-5 py-3 shadow-lg hover:shadow-xl transition-all duration-200 hover:-translate-y-0.5 group"
+        aria-label="Chat on WhatsApp"
+      >
+        <SiWhatsapp className="w-5 h-5 flex-shrink-0" />
+        <span className="hidden sm:inline">WhatsApp Us</span>
+      </a>
 
       {/* Footer */}
       <footer className="border-t border-[#d6ddd4] bg-[#1e3d1a] py-10 px-6">
