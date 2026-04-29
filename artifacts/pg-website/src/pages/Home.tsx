@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { MapPin, Phone, Users, Wifi, Coffee, Droplets, Zap, Utensils, Shirt, Wind, ShieldCheck, Tv, ChevronDown, ChevronUp, Star } from "lucide-react";
+import { MapPin, Phone, Users, Wifi, Coffee, Droplets, Zap, Utensils, Shirt, Wind, ShieldCheck, Tv, ChevronDown, ChevronUp } from "lucide-react";
+import hsrRoomImg from "@assets/pg_image_sample_1777444770039.jpg";
 
 interface SharingOption {
   type: string;
@@ -17,7 +18,7 @@ interface PG {
   amenities: string[];
   mapUrl: string;
   photosUrl: string;
-  badge?: string;
+  image?: string;
 }
 
 const amenityIcons: Record<string, JSX.Element> = {
@@ -49,14 +50,13 @@ const pgs: PG[] = [
     amenities: ["WiFi", "Meals Included", "RO Water", "Power Backup", "Laundry", "CCTV Security", "Housekeeping"],
     mapUrl: "https://www.google.com/maps/search/PG+Accommodation+Koramangala+Bengaluru",
     photosUrl: "https://www.google.com/search?q=PG+accommodation+Koramangala+Bengaluru&tbm=isch",
-    badge: "Most Popular",
   },
   {
     id: 2,
-    name: "Comfort PG - HSR Layout",
+    name: "Comfort PG - Near UST",
     location: "HSR Layout, Bengaluru",
-    area: "Sector 2, near BDA Complex",
-    description: "Spacious and well-maintained PG accommodation in the sought-after HSR Layout area. Perfectly suited for IT professionals working in nearby tech parks. Peaceful environment with all modern amenities.",
+    area: "Near UST Global, HSR Layout",
+    description: "Spacious and well-maintained PG accommodation conveniently located near UST Global. Perfectly suited for IT professionals working in nearby tech parks. Peaceful environment with all modern amenities.",
     contactNumber: "+91 98765 43210",
     sharingOptions: [
       { type: "Single Occupancy", rent: 11000 },
@@ -66,7 +66,7 @@ const pgs: PG[] = [
     amenities: ["WiFi", "Meals Included", "RO Water", "Power Backup", "AC", "CCTV Security", "TV Lounge"],
     mapUrl: "https://www.google.com/maps/search/PG+Accommodation+HSR+Layout+Bengaluru",
     photosUrl: "https://www.google.com/search?q=PG+accommodation+HSR+Layout+Bengaluru&tbm=isch",
-    badge: "AC Rooms",
+    image: hsrRoomImg,
   },
   {
     id: 3,
@@ -83,7 +83,6 @@ const pgs: PG[] = [
     amenities: ["WiFi", "Meals Included", "RO Water", "Power Backup", "Laundry", "AC", "CCTV Security", "Coffee/Tea"],
     mapUrl: "https://www.google.com/maps/search/PG+Accommodation+Indiranagar+Bengaluru",
     photosUrl: "https://www.google.com/search?q=PG+accommodation+Indiranagar+Bengaluru&tbm=isch",
-    badge: "Premium",
   },
   {
     id: 4,
@@ -101,7 +100,6 @@ const pgs: PG[] = [
     amenities: ["WiFi", "Meals Included", "RO Water", "Power Backup", "Laundry", "CCTV Security", "TV Lounge"],
     mapUrl: "https://www.google.com/maps/search/PG+Accommodation+Whitefield+Bengaluru+ITPL",
     photosUrl: "https://www.google.com/search?q=PG+accommodation+Whitefield+Bengaluru&tbm=isch",
-    badge: "Best Value",
   },
 ];
 
@@ -120,15 +118,6 @@ function PGCard({ pg }: { pg: PG }) {
           <div className="absolute bottom-0 left-4 w-20 h-20 rounded-full bg-white/15 blur-xl" />
         </div>
         <div className="relative z-10">
-          {pg.badge && (
-            <span
-              data-testid={`badge-pg-${pg.id}`}
-              className="inline-block bg-white/25 text-white text-xs font-semibold px-3 py-1 rounded-full mb-3 backdrop-blur-sm border border-white/30"
-            >
-              <Star className="w-3 h-3 inline mr-1 mb-0.5" />
-              {pg.badge}
-            </span>
-          )}
           <h2 className="text-white font-bold text-xl mb-1" style={{ fontFamily: "'Playfair Display', serif" }}>
             {pg.name}
           </h2>
@@ -139,6 +128,18 @@ function PGCard({ pg }: { pg: PG }) {
           <div className="text-white/70 text-xs mt-0.5 ml-5">{pg.area}</div>
         </div>
       </div>
+
+      {/* Room Image (if provided) */}
+      {pg.image && (
+        <div className="w-full h-52 overflow-hidden">
+          <img
+            data-testid={`image-pg-${pg.id}`}
+            src={pg.image}
+            alt={`Room at ${pg.name}`}
+            className="w-full h-full object-cover"
+          />
+        </div>
+      )}
 
       {/* Card Body */}
       <div className="p-6 flex flex-col gap-5 flex-1">
