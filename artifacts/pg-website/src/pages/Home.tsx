@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { MapPin, Phone, Users, Wifi, Coffee, Droplets, Zap, Utensils, Shirt, Wind, ShieldCheck, Tv, ChevronDown, ChevronUp } from "lucide-react";
+import { MapPin, Phone, Users, Wifi, Coffee, Droplets, Zap, Utensils, Shirt, Wind, ShieldCheck, Tv, ChevronDown, ChevronUp, X } from "lucide-react";
 import hsrRoomImg from "@assets/pg_image_sample_1777444770039.jpg";
 
 interface SharingOption {
@@ -105,8 +105,41 @@ const pgs: PG[] = [
 
 function PGCard({ pg }: { pg: PG }) {
   const [expanded, setExpanded] = useState(false);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
 
   return (
+    <>
+      {/* Lightbox Modal */}
+      {lightboxOpen && pg.image && (
+        <div
+          data-testid={`lightbox-pg-${pg.id}`}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+          onClick={() => setLightboxOpen(false)}
+        >
+          <div
+            className="relative max-w-2xl w-full rounded-2xl overflow-hidden shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              data-testid={`lightbox-close-${pg.id}`}
+              onClick={() => setLightboxOpen(false)}
+              className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/50 hover:bg-black/70 text-white flex items-center justify-center transition-colors"
+            >
+              <X className="w-5 h-5" />
+            </button>
+            <div className="bg-[hsl(20,15%,10%)] px-4 py-3 flex items-center gap-2">
+              <div className="w-2 h-2 rounded-full bg-white/30" />
+              <span className="text-white/80 text-sm font-medium truncate">{pg.name} — Room Photos</span>
+            </div>
+            <img
+              src={pg.image}
+              alt={`Room at ${pg.name}`}
+              className="w-full object-contain max-h-[70vh]"
+            />
+          </div>
+        </div>
+      )}
+
     <div
       data-testid={`card-pg-${pg.id}`}
       className="bg-white rounded-2xl border border-[hsl(30,15%,88%)] shadow-[0_4px_24px_0_rgba(0,0,0,0.08)] overflow-hidden flex flex-col transition-all duration-300 hover:shadow-[0_8px_32px_0_rgba(0,0,0,0.14)] hover:-translate-y-1"
@@ -128,18 +161,6 @@ function PGCard({ pg }: { pg: PG }) {
           <div className="text-white/70 text-xs mt-0.5 ml-5">{pg.area}</div>
         </div>
       </div>
-
-      {/* Room Image (if provided) */}
-      {pg.image && (
-        <div className="w-full h-52 overflow-hidden">
-          <img
-            data-testid={`image-pg-${pg.id}`}
-            src={pg.image}
-            alt={`Room at ${pg.name}`}
-            className="w-full h-full object-cover"
-          />
-        </div>
-      )}
 
       {/* Card Body */}
       <div className="p-6 flex flex-col gap-5 flex-1">
@@ -234,21 +255,35 @@ function PGCard({ pg }: { pg: PG }) {
             <MapPin className="w-4 h-4" />
             View on Map
           </a>
-          <a
-            data-testid={`btn-photos-${pg.id}`}
-            href={pg.photosUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex-1 flex items-center justify-center gap-2 bg-white hover:bg-[hsl(30,20%,97%)] text-[hsl(20,15%,15%)] border-2 border-[hsl(30,15%,85%)] hover:border-[hsl(24,95%,53%)] font-semibold text-sm py-3 rounded-xl transition-all duration-200 hover:shadow-md active:scale-95"
-          >
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-            </svg>
-            View Photos
-          </a>
+          {pg.image ? (
+            <button
+              data-testid={`btn-photos-${pg.id}`}
+              onClick={() => setLightboxOpen(true)}
+              className="flex-1 flex items-center justify-center gap-2 bg-white hover:bg-[hsl(30,20%,97%)] text-[hsl(20,15%,15%)] border-2 border-[hsl(30,15%,85%)] hover:border-[hsl(24,95%,53%)] font-semibold text-sm py-3 rounded-xl transition-all duration-200 hover:shadow-md active:scale-95"
+            >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              View Photos
+            </button>
+          ) : (
+            <a
+              data-testid={`btn-photos-${pg.id}`}
+              href={pg.photosUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 flex items-center justify-center gap-2 bg-white hover:bg-[hsl(30,20%,97%)] text-[hsl(20,15%,15%)] border-2 border-[hsl(30,15%,85%)] hover:border-[hsl(24,95%,53%)] font-semibold text-sm py-3 rounded-xl transition-all duration-200 hover:shadow-md active:scale-95"
+            >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              View Photos
+            </a>
+          )}
         </div>
       </div>
     </div>
+    </>
   );
 }
 
